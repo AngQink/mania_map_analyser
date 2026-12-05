@@ -2,9 +2,9 @@
 
 可以直接在 Node.js 里导入谱面进行分析，并且同时支持：
 
-- osu!mania 的 `.osu` 谱面
-- Malody 的 `.mc` 谱面（JSON）
-- Malody 的 `.mcz` 谱面（压缩包）
+- osu!mania 的 `.osu`谱面与 `.osz`谱包
+- Malody 的 `.mc` 谱面与`.mcz` 谱包
+
 
 ## 环境要求
 
