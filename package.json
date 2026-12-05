@@ -1,0 +1,18 @@
+{
+  "name": "mania-map-analyser",
+  "version": "1.0.0",
+  "description": "Standalone 4K mania map difficulty and key-pattern analyser for osu!mania and Malody charts",
+  "type": "module",
+  "bin": {
+    "mania-analyse": "cli.js"
+  },
+  "scripts": {
+    "analyse": "node cli.js",
+    "gui": "node server.js",
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

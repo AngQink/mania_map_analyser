@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mania Map Analyser</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="bg" id="bg"></div>
+
+    <div class="app">
+        <header>
+            <h1>Mania Map Analyser</h1>
+            <p>4K 谱面难度 / 键型含量分析 · osu!mania · Malody</p>
+        </header>
+
+        <div class="deck">
+            <div class="dropzone" id="dropzone" role="button" tabindex="0">
+                <div class="drop-title">点击选择单张谱面 / 谱包</div>
+                <div class="drop-hint">也可以拖入谱面、谱包或整个文件夹</div>
+            </div>
+            <div class="open-actions">
+                <button class="primary" id="btn-analyze" disabled>分析谱面</button>
+            </div>
+            <div class="file-info" id="file-info">尚未选择文件</div>
+
+            <details class="options">
+                <summary>分析选项</summary>
+                <div class="option-grid">
+                    <label class="field">
+                        <span>算法</span>
+                        <select id="opt-algorithm">
+                            <option value="Mixed" selected>Mixed</option>
+                            <option value="Sunny">Sunny</option>
+                            <option value="Daniel">Daniel</option>
+                            <option value="Azusa">Azusa</option>
+                            <option value="Roxy">Roxy</option>
+                            <option value="Companella">Companella</option>
+                        </select>
+                    </label>
+                    <label class="field">
+                        <span>OD</span>
+                        <input id="opt-od" type="text" placeholder="自动">
+                    </label>
+                    <label class="field">
+                        <span>倍率</span>
+                        <input id="opt-rate" type="number" value="1" min="0.1" max="3" step="0.05">
+                    </label>
+                    <label class="field">
+                        <span>转换</span>
+                        <input id="opt-cvt" type="text" placeholder="IN / HO">
+                    </label>
+                    <label class="field">
+                        <span>Etterna</span>
+                        <select id="opt-etterna">
+                            <option value="0.72.3" selected>0.72.3</option>
+                            <option value="0.68.0-Unofficial">0.68.0</option>
+                            <option value="0.70.0">0.70.0</option>
+                            <option value="0.72.0">0.72.0</option>
+                            <option value="0.74.0">0.74.0</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="checks">
+                    <label class="check"><input type="checkbox" id="opt-ett"><span>Etterna MSD</span></label>
+                    <label class="check"><input type="checkbox" id="opt-interlude"><span>Interlude</span></label>
+                    <label class="check"><input type="checkbox" id="opt-pp"><span>Rework PP</span></label>
+                    <label class="check"><input type="checkbox" id="opt-analyze-ln"><span>LN 含量</span></label>
+                </div>
+            </details>
+
+            <div class="chart-picker" id="chart-picker" hidden>
+                <div class="section-label">选择谱面</div>
+                <div class="chart-list" id="chart-list"></div>
+            </div>
+
+            <div class="results" id="results" hidden>
+                <div class="headline">
+                    <div class="headline-star" id="result-star">-</div>
+                    <div class="headline-meta">
+                        <div class="headline-title" id="result-title">-</div>
+                        <div class="headline-sub" id="result-sub">-</div>
+                    </div>
+                </div>
+
+                <div class="badge-row" id="badge-row"></div>
+
+                <div class="grid">
+                    <div class="mini"><span>估算难度</span><b id="result-estdiff">-</b></div>
+                    <div class="mini"><span>键数</span><b id="result-keys">-</b></div>
+                    <div class="mini"><span>LN 占比</span><b id="result-ln">-</b></div>
+                    <div class="mini"><span>Sunny SR</span><b id="result-sunny">-</b></div>
+                </div>
+
+                <div class="section" id="section-pattern">
+                    <h2>键型含量</h2>
+                    <div class="pattern-list" id="pattern-list"></div>
+                </div>
+
+                <div class="section" id="section-ett" hidden>
+                    <h2>Etterna MSD</h2>
+                    <div class="ett-list" id="ett-list"></div>
+                </div>
+
+                <div class="section" id="section-interlude" hidden>
+                    <h2>Interlude</h2>
+                    <div class="interlude-value" id="interlude-value">-</div>
+                </div>
+
+                <div class="section" id="section-warnings" hidden>
+                    <h2>警告</h2>
+                    <div class="warnings" id="warnings"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="foot">数据来自本地谱面文件 · 曲绘自动作为背景</div>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>
