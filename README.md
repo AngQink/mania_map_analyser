@@ -120,7 +120,7 @@ mania-map-analyser/
   lib/
     analyze.js           谱面识别与统一分析入口
     malodyToOsu.js       Malody JSON -> osu!mania 文本转换
-  js/                    从原插件提取的核心分析模块
+  js/                    核心分析模块
     parser/              osu 谱面解析
     patterns/            键型分析
     estimator/           难度估算算法
